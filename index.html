@@ -2,143 +2,88 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Minik Harfler</title>
-<meta name="description" content="4-5 yaş çocuklar için resimli, sesli İngilizce ve Türkçe harf ve kelime oyunu.">
-<meta name="theme-color" content="#FFD43B">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta id="appTitle" name="apple-mobile-web-app-title" content="Minik Harfler">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="style.css?v=9">
-<style>a.round.back{color:inherit;text-decoration:none}</style>
+<title>Hello Rüya!</title>
+<meta name="claude:search" content="The game menu of a preschool English app. A big Hello Rüya greeting sits above four large colourful block buttons: Minik Harfler, a picture letter and word game; Where is Tickles?, a teddy-bear hide-and-seek game about in, on and under; Morning on the Farm, with hens, eggs and a horse to groom; and Helping at Home, with toys, dishes, laundry and a bed to make. Warm cream background, chunky toy-block buttons and cute cartoon pictures.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:Grandstander;font-weight:800;font-display:swap;src:url(words/fonts/grandstander-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Grandstander;font-weight:800;font-display:swap;src:url(words/fonts/grandstander-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(words/fonts/andika-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(words/fonts/andika-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF}
+:root{--bg:#FFF6E0;--paper:#FFFFFF;--ink:#2A2346;--sub:#6E6688;--line:#F0E2BD;--head:Grandstander,"Comic Sans MS",system-ui,sans-serif;--body:Andika,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:700 17px/1.4 var(--body);-webkit-user-select:none;user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M15 4l-8 8 8 8"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M9 4l8 8-8 8"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></symbol>
-  <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 8.5a5 5 0 010 7M18.8 6a8.5 8.5 0 010 12"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" d="M10.3 2h3.4l.5 2.7 1.7.9 2.5-1.2 2.4 2.4-1.2 2.5.7 1.7 2.7.5v3.4l-2.7.5-.7 1.7 1.2 2.5-2.4 2.4-2.5-1.2-1.7.7-.5 2.8h-3.4l-.5-2.8-1.7-.7-2.5 1.2-2.4-2.4 1.2-2.5-.7-1.7L2 13.7v-3.4l2.7-.5.7-1.7-1.2-2.5 2.4-2.4 2.5 1.2 1.7-.9zM12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/></symbol>
-  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 11a7 7 0 0014 0M12 18v3.5"/></symbol>
-  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 7.5L12 3l4.5 4.5M6 11H4.5v9.5h15V11H18"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 8.5v7M8.5 12h7"/></symbol>
-  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2" fill="currentColor"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><circle cx="19" cy="12" r="2.2" fill="currentColor"/></symbol>
-</svg>
-
-<!-- ana sayfa -->
-<section id="home" class="screen">
-  <header class="hero">
-    <div class="top">
-      <a class="round back" href="https://claude.ai/artifact/TQEJHBXX527sQPpdi5PYsz" aria-label="Oyunlar"><svg aria-hidden="true"><use href="#i-left"/></svg></a>
-      <div class="lang" role="group" aria-label="Dil">
-        <button data-lang="en" aria-pressed="false"><span aria-hidden="true">🇬🇧</span> English</button>
-        <button data-lang="tr" aria-pressed="true"><span aria-hidden="true">🇹🇷</span> Türkçe</button>
-      </div>
-    </div>
-    <h1 id="hTitle">Welcome Rüya</h1>
-    <div class="cta">
-      <button id="homePlay" class="play"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-t="play">Oyna</span></button>
-    </div>
-  </header>
-  <div id="installBar" class="install" hidden>
-    <img src="icons/icon-192.png" alt="">
-    <div><b data-t="barTitle"></b><span data-t="barSub"></span></div>
-    <button id="installGo" class="pill" data-t="how"></button>
-    <button id="installX" class="x" data-t-label="close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+<style>
+main{max-width:1000px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:24px 16px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+h1{margin:0;font:800 clamp(48px,10vw,92px)/1 var(--head);letter-spacing:-.01em}
+h1 .ap{color:#F25555}
+.sub{margin:6px 0 26px;color:var(--sub);font-size:clamp(18px,3vw,22px)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;width:100%}
+.game{--c:#FFD43B;--cd:#D2A80B;--ct:#2A2346;display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 16px 20px;border-radius:30px;background:var(--c);color:var(--ct);text-decoration:none;box-shadow:0 9px 0 var(--cd),inset 0 -4px 0 rgba(0,0,0,.06),inset 0 4px 0 rgba(255,255,255,.35);transition:transform .12s;animation:pop .4s both;animation-delay:calc(var(--n)*90ms)}
+.game:active{transform:translateY(7px);box-shadow:0 2px 0 var(--cd)}
+.game:focus-visible{outline:4px solid #2B8AE0;outline-offset:4px}
+.pic{width:100%;max-width:300px;aspect-ratio:16/10;border-radius:22px;background:var(--paper);display:flex;align-items:center;justify-content:center;gap:2%;padding:6%;margin-bottom:10px;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.pic img{height:100%;width:auto;max-width:33%;object-fit:contain;display:block}
+.pic img.one{max-width:100%}
+.game:hover .pic img{animation:bob .6s}
+.name{font:800 clamp(30px,5.4vw,40px)/1.05 var(--head)}
+.tag{font-size:17px;opacity:.85}
+.chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.chips b{display:inline-grid;place-items:center;min-width:42px;height:40px;padding:0 10px;border-radius:12px;background:var(--paper);color:var(--ink);font:800 20px/1 var(--head);box-shadow:0 4px 0 rgba(0,0,0,.14)}
+.chips b:nth-child(1){color:#F25555}.chips b:nth-child(2){color:#2B8AE0}.chips b:nth-child(3){color:#22A07A}
+.tickles{--c:#2B8AE0;--cd:#1A64AC;--ct:#FFFFFF}
+.farm{--c:#94D82D;--cd:#68A90F;--ct:#2A2346}
+.helper{--c:#845EF7;--cd:#5F3CD0;--ct:#FFFFFF}
+.chips b:nth-child(4){color:#845EF7}
+main{max-width:980px}
+.games{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+</style>
+<main>
+  <h1>Hello <span class="ap">Rüya</span>!</h1>
+  <p class="sub">Bugün hangi oyunu oynamak istersin?</p>
+  <div class="games">
+    <a class="game" style="--n:0" href="words/index.html?v=9">
+      <span class="pic"><img src="words/img/apple.webp" alt=""><img src="words/img/cat.webp" alt=""><img src="words/img/ball.webp" alt=""></span>
+      <span class="name">Minik Harfler</span>
+      <span class="tag">Harfler ve kelimeler</span>
+      <span class="chips"><b>A</b><b>b</b><b>c</b></span>
+    </a>
+    <a class="game tickles" style="--n:1" href="tickles.html?v=9">
+      <span class="pic"><img class="one" src="art/tickles.webp" alt=""></span>
+      <span class="name">Where is Tickles?</span>
+      <span class="tag">Tickles nerede?</span>
+      <span class="chips"><b>in</b><b>on</b><b>under</b></span>
+    </a>
+    <a class="game farm" style="--n:2" href="farm.html?v=9">
+      <span class="pic"><img src="art/chicken.webp" alt=""><img src="art/egg.webp" alt="" style="height:55%"><img src="art/horse.webp" alt=""></span>
+      <span class="name">Morning on the Farm</span>
+      <span class="tag">Çiftlikte sabah</span>
+      <span class="chips"><b>feed</b><b>collect</b><b>groom</b></span>
+    </a>
+    <a class="game helper" style="--n:3" href="home.html?v=9">
+      <span class="pic"><img src="art/ball.webp" alt="" style="height:60%"><img class="one" src="art/tickles.webp" alt="" style="max-width:34%"><img src="art/sock.webp" alt="" style="height:70%"></span>
+      <span class="name">Helping at Home</span>
+      <span class="tag">Evde yardım</span>
+      <span class="chips"><b>toys</b><b>dishes</b><b>laundry</b><b>bed</b></span>
+    </a>
   </div>
-  <footer class="credit">
-    <span data-t="credit"></span>
-    <button id="gear" class="gear" data-t-label="grownups"><svg aria-hidden="true"><use href="#i-gear"/></svg><span data-t="hold"></span></button>
-  </footer>
-</section>
-
-<!-- harf / konu sayfası -->
-<section id="letter" class="screen" hidden>
-  <header class="bar">
-    <button id="lHome" class="round" data-t-label="home"><svg aria-hidden="true"><use href="#i-home"/></svg></button>
-    <button id="lPrev" class="round" data-t-label="prev"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
-    <button id="lBig" class="big tile"></button>
-    <button id="lNext" class="round" data-t-label="next"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
-    <button id="lPlay" class="play small"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-t="play"></span></button>
-  </header>
-  <div id="lBody" class="body"></div>
-</section>
-
-<!-- oyun -->
-<section id="quiz" class="screen" hidden>
-  <header class="bar">
-    <button id="qHome" class="round" data-t-label="close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-    <div id="qProgress" class="progress"></div>
-    <div class="stars score"><svg aria-hidden="true"><use href="#i-star"/></svg><span id="qStars">0</span></div>
-  </header>
-  <div id="qAsk" class="ask">
-    <p id="qFind" class="find"></p>
-    <p id="qTarget" class="target"></p>
-    <p id="qAnswer" class="answer"></p>
-    <button id="qSay" class="round say" data-t-label="listen"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
-  </div>
-  <div id="qOpts" class="opts"></div>
-</section>
-
-<!-- oyun sonu -->
-<section id="done" class="screen" hidden>
-  <div class="donebox">
-    <h2 id="dTitle"></h2>
-    <p data-t="doneSub"></p>
-    <div id="dScore" class="dscore"></div>
-    <div id="dStars" class="dstars"></div>
-    <div class="row">
-      <button id="dAgain" class="play"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-t="again"></span></button>
-      <button id="dHome" class="pill big2"><svg aria-hidden="true"><use href="#i-home"/></svg><span data-t="home"></span></button>
-    </div>
-  </div>
-</section>
-
-<!-- büyütülmüş resim -->
-<div id="zoom" class="zoom" hidden role="dialog" aria-modal="true">
-  <div class="zcard">
-    <button id="zClose" class="round zx" data-t-label="close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-    <button class="zimg"><img id="zImg" alt=""></button>
-    <div id="zWords" class="words"></div>
-    <p id="zSay" class="say2"></p>
-    <button id="zPrev" class="round zp" data-t-label="prev"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
-    <button id="zNext" class="round zn" data-t-label="next"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
-  </div>
-</div>
-
-<!-- büyükler için: kim oynuyor -->
-<div id="setup" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sTitle">
-  <div class="panel">
-    <h2 id="sTitle" data-t="setupTitle"></h2>
-    <div class="lang" role="group" aria-label="Dil">
-      <button data-lang="en" aria-pressed="false"><span aria-hidden="true">🇬🇧</span> English</button>
-      <button data-lang="tr" aria-pressed="true"><span aria-hidden="true">🇹🇷</span> Türkçe</button>
-    </div>
-    <div id="sBody"></div>
-    <p id="sErr" class="err" role="alert"></p>
-    <div class="sfoot">
-      <button id="sSave" class="play"></button>
-      <button id="sSkip" class="link"></button>
-    </div>
-  </div>
-</div>
-
-<!-- ana ekrana ekleme rehberi -->
-<div id="guide" class="sheet" hidden role="dialog" aria-modal="true">
-  <div class="panel" id="gBody"></div>
-</div>
-
-<div id="toast" class="toast" hidden role="status"></div>
-<canvas id="confetti" class="confetti" hidden aria-hidden="true"></canvas>
-
-<script src="data.js?v=9"></script>
-<script src="app.js?v=9"></script>
+</main>
+<script>
+{
+let ac=null;
+function tone(f,at,dur,type,vol){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t0=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+dur+.05);}catch(e){}}
+document.querySelectorAll('.game').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();tone(720,0,.09,'triangle',.1);tone(1080,.04,.08,'sine',.05);
+  setTimeout(()=>{location.href=a.getAttribute('href');},220);
+}));
+}
+</script>
 </body>
 </html>

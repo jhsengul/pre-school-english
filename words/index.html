@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Minik Harfler</title>
+<meta name="description" content="4-5 yaş çocuklar için resimli, sesli İngilizce ve Türkçe harf ve kelime oyunu.">
+<meta name="theme-color" content="#FFD43B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta id="appTitle" name="apple-mobile-web-app-title" content="Minik Harfler">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css?v=9">
+<style>a.round.back{color:inherit;text-decoration:none}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M15 4l-8 8 8 8"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M9 4l8 8-8 8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 8.5a5 5 0 010 7M18.8 6a8.5 8.5 0 010 12"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" d="M10.3 2h3.4l.5 2.7 1.7.9 2.5-1.2 2.4 2.4-1.2 2.5.7 1.7 2.7.5v3.4l-2.7.5-.7 1.7 1.2 2.5-2.4 2.4-2.5-1.2-1.7.7-.5 2.8h-3.4l-.5-2.8-1.7-.7-2.5 1.2-2.4-2.4 1.2-2.5-.7-1.7L2 13.7v-3.4l2.7-.5.7-1.7-1.2-2.5 2.4-2.4 2.5 1.2 1.7-.9zM12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 11a7 7 0 0014 0M12 18v3.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 7.5L12 3l4.5 4.5M6 11H4.5v9.5h15V11H18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 8.5v7M8.5 12h7"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2" fill="currentColor"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><circle cx="19" cy="12" r="2.2" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ana sayfa -->
+<section id="home" class="screen">
+  <header class="hero">
+    <div class="top">
+      <a class="round back" href="../index.html?v=9" aria-label="Oyunlar"><svg aria-hidden="true"><use href="#i-left"/></svg></a>
+      <div class="lang" role="group" aria-label="Dil">
+        <button data-lang="en" aria-pressed="false"><span aria-hidden="true">🇬🇧</span> English</button>
+        <button data-lang="tr" aria-pressed="true"><span aria-hidden="true">🇹🇷</span> Türkçe</button>
+      </div>
+    </div>
+    <h1 id="hTitle">Welcome Rüya</h1>
+    <div class="cta">
+      <button id="homePlay" class="play"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-t="play">Oyna</span></button>
+    </div>
+  </header>
+  <div id="installBar" class="install" hidden>
+    <img src="icons/icon-192.png" alt="">
+    <div><b data-t="barTitle"></b><span data-t="barSub"></span></div>
+    <button id="installGo" class="pill" data-t="how"></button>
+    <button id="installX" class="x" data-t-label="close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <footer class="credit">
+    <span data-t="credit"></span>
+    <button id="gear" class="gear" data-t-label="grownups"><svg aria-hidden="true"><use href="#i-gear"/></svg><span data-t="hold"></span></button>
+  </footer>
+</section>
+
+<!-- harf / konu sayfası -->
+<section id="letter" class="screen" hidden>
+  <header class="bar">
+    <button id="lHome" class="round" data-t-label="home"><svg aria-hidden="true"><use href="#i-home"/></svg></button>
+    <button id="lPrev" class="round" data-t-label="prev"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button id="lBig" class="big tile"></button>
+    <button id="lNext" class="round" data-t-label="next"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+    <button id="lPlay" class="play small"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-t="play"></span></button>
+  </header>
+  <div id="lBody" class="body"></div>
+</section>
+
+<!-- oyun -->
+<section id="quiz" class="screen" hidden>
+  <header class="bar">
+    <button id="qHome" class="round" data-t-label="close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div id="qProgress" class="progress"></div>
+    <div class="stars score"><svg aria-hidden="true"><use href="#i-star"/></svg><span id="qStars">0</span></div>
+  </header>
+  <div id="qAsk" class="ask">
+    <p id="qFind" class="find"></p>
+    <p id="qTarget" class="target"></p>
+    <p id="qAnswer" class="answer"></p>
+    <button id="qSay" class="round say" data-t-label="listen"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+  </div>
+  <div id="qOpts" class="opts"></div>
+</section>
+
+<!-- oyun sonu -->
+<section id="done" class="screen" hidden>
+  <div class="donebox">
+    <h2 id="dTitle"></h2>
+    <p data-t="doneSub"></p>
+    <div id="dScore" class="dscore"></div>
+    <div id="dStars" class="dstars"></div>
+    <div class="row">
+      <button id="dAgain" class="play"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-t="again"></span></button>
+      <button id="dHome" class="pill big2"><svg aria-hidden="true"><use href="#i-home"/></svg><span data-t="home"></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- büyütülmüş resim -->
+<div id="zoom" class="zoom" hidden role="dialog" aria-modal="true">
+  <div class="zcard">
+    <button id="zClose" class="round zx" data-t-label="close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <button class="zimg"><img id="zImg" alt=""></button>
+    <div id="zWords" class="words"></div>
+    <p id="zSay" class="say2"></p>
+    <button id="zPrev" class="round zp" data-t-label="prev"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button id="zNext" class="round zn" data-t-label="next"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+  </div>
+</div>
+
+<!-- büyükler için: kim oynuyor -->
+<div id="setup" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="panel">
+    <h2 id="sTitle" data-t="setupTitle"></h2>
+    <div class="lang" role="group" aria-label="Dil">
+      <button data-lang="en" aria-pressed="false"><span aria-hidden="true">🇬🇧</span> English</button>
+      <button data-lang="tr" aria-pressed="true"><span aria-hidden="true">🇹🇷</span> Türkçe</button>
+    </div>
+    <div id="sBody"></div>
+    <p id="sErr" class="err" role="alert"></p>
+    <div class="sfoot">
+      <button id="sSave" class="play"></button>
+      <button id="sSkip" class="link"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ana ekrana ekleme rehberi -->
+<div id="guide" class="sheet" hidden role="dialog" aria-modal="true">
+  <div class="panel" id="gBody"></div>
+</div>
+
+<div id="toast" class="toast" hidden role="status"></div>
+<canvas id="confetti" class="confetti" hidden aria-hidden="true"></canvas>
+
+<script src="data.js?v=9"></script>
+<script src="app.js?v=9"></script>
+</body>
+</html>

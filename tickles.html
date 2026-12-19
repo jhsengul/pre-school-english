@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Where is Tickles?</title>
+<meta name="claude:search" content="A hide-and-seek English game for preschoolers about the prepositions in, on and under. Children find Tickles the teddy bear hidden around a cosy cartoon room with smiling furniture, or drag him on the bed, under the couch or into the fridge when a voice tells them to. Chime and confetti on success, warm cream background, toy-block buttons and a Turkish parent guide.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:Grandstander;font-weight:800;font-display:swap;src:url(words/fonts/grandstander-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Grandstander;font-weight:800;font-display:swap;src:url(words/fonts/grandstander-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF}
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(words/fonts/andika-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(words/fonts/andika-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(words/fonts/andika-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(words/fonts/andika-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF}
+:root{--bg:#FFF6E0;--paper:#FFFFFF;--ink:#2A2346;--sub:#6E6688;--line:#F0E2BD;--sun:#FFD43B;--sun-d:#D2A80B;--coral:#F25555;--coral-d:#BF3535;--green:#22C997;--green-d:#109A72;--head:Grandstander,"Comic Sans MS",system-ui,sans-serif;--body:Andika,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;color:var(--ink);font:17px/1.4 var(--body);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+[hidden]{display:none!important}
+button,a.btnlink{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:4px solid #2B8AE0;outline-offset:3px}
+svg.i{width:1em;height:1em;flex:none}
+.round{width:52px;height:52px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:24px;box-shadow:0 4px 0 var(--line);flex:none}
+.round:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.round svg.i{width:26px;height:26px}
+.play{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#10291f;font:800 26px/1 var(--head);padding:16px 28px;border-radius:99px;box-shadow:0 6px 0 var(--green-d)}
+.play:active{transform:translateY(4px);box-shadow:0 2px 0 var(--green-d)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border-radius:99px;padding:10px 18px;font-weight:700;box-shadow:0 3px 0 var(--line);min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M15 4l-8 8 8 8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 8.5a5 5 0 010 7M18.8 6a8.5 8.5 0 010 12"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path stroke="currentColor" stroke-width="3.4" stroke-linecap="round" d="M14.5 14.5l5.5 5.5"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path fill="currentColor" d="M9 11V5.5a1.5 1.5 0 013 0V10h.5V3.5a1.5 1.5 0 013 0V10h.5V5a1.5 1.5 0 013 0v9.5c0 3.6-2.9 6.5-6.5 6.5-2 0-3.6-.9-4.8-2.4L4 14.2a1.4 1.4 0 012-2L9 15z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 11v6M12 7.2v.1"/></symbol>
+</svg>
+
+<style>
+#app{max-width:1100px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
+.progress{flex:1;display:flex;justify-content:center;align-items:center;gap:10px}
+.progress i{width:18px;height:18px;border-radius:50%;background:#EADFC2;box-shadow:0 3px 0 #D9CBA6;transition:background .2s}
+.progress i.now{background:var(--sun);box-shadow:0 3px 0 var(--sun-d);transform:scale(1.2)}
+.progress i.ok{background:var(--green);box-shadow:0 3px 0 var(--green-d);animation:dotpop .4s}
+.stars{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border-radius:99px;padding:6px 14px 6px 10px;font:800 22px/1 var(--head);box-shadow:0 3px 0 var(--line)}
+.stars svg{color:#FFB703;font-size:1.15em}
+.stars.bump{animation:bump .5s}
+.ask{display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 16px 10px;text-align:center}
+.find{margin:0;font:800 22px var(--head);color:var(--sub);min-height:1.2em}
+.target{margin:2px 0 0;font:800 clamp(30px,5.6vw,52px)/1.05 var(--head)}
+.target .hit{color:var(--coral);text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.12em}
+.ask.yay .target{animation:bump .5s}
+.stage{flex:1;min-height:0;margin:0 16px 16px;background:var(--paper);border-radius:28px;box-shadow:0 6px 0 var(--line);padding:10px;display:grid;place-items:center}
+#scene{width:100%;height:100%;touch-action:none;display:block}
+.f{cursor:pointer}
+.wig{animation:wig .6s;transform-box:fill-box;transform-origin:50% 100%}
+#bear{touch-action:none;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .3s;cursor:grab}
+#bear.drag{transition:none;cursor:grabbing}
+#bb{transform-box:fill-box;transform-origin:50% 100%}
+#bb.pop{animation:bpop .7s}
+#bb.happy{animation:hop .45s 3}
+#bb.lift{transform:scale(1.12) rotate(-4deg)}
+#giggle{transition:opacity .3s}
+#glow{animation:pulse 1.2s infinite}
+#lampGlow{transition:opacity .4s}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@keyframes wig{20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(2deg)}}
+@keyframes bpop{0%{transform:scale(.2)}55%{transform:scale(1.25) translateY(-14px)}100%{transform:scale(1)}}
+@keyframes hop{50%{transform:translateY(-22px)}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes bump{40%{transform:scale(1.25)}}
+@keyframes dotpop{40%{transform:scale(1.6)}}
+@media (max-width:480px){.bar{gap:6px;padding:12px 10px 4px}.round{width:44px;height:44px;font-size:20px}.progress{gap:7px}.progress i{width:15px;height:15px}.stage{margin:0 8px 10px;padding:6px;border-radius:22px}.find{font-size:18px}}
+</style>
+<div id="app">
+  <header class="bar">
+    <button class="round" id="homeBtn" aria-label="Menü"><svg class="i"><use href="#i-home"/></svg></button>
+    <div class="progress" id="dots"></div>
+    <div class="stars" id="starsBox"><svg class="i"><use href="#i-star"/></svg><span id="st">0</span></div>
+  </header>
+  <div class="ask" id="ask">
+    <div><p class="find" id="fi"></p><p class="target" id="wd">Tickles</p></div>
+    <button class="round" id="sayBtn" aria-label="Tekrar dinle"><svg class="i"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="stage">
+<svg id="scene" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A room with a bed, a lamp, a couch, a basket and a fridge">
+  <defs>
+    <pattern id="starsP" width="34" height="30" patternUnits="userSpaceOnUse"><path d="M12 6l2.4 5 5.4.6-4 3.7 1.1 5.3L12 18l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="#FFD43B"/></pattern>
+    <clipPath id="sceneClip"><rect width="1000" height="620" rx="22"/></clipPath>
+    <g id="face"><circle cx="-14" cy="0" r="5.5" fill="#3b2414"/><circle cx="14" cy="0" r="5.5" fill="#3b2414"/><circle cx="-12.5" cy="-2" r="1.8" fill="#fff"/><circle cx="15.5" cy="-2" r="1.8" fill="#fff"/><ellipse cx="-25" cy="9" rx="6" ry="4" fill="#ff8fa3" opacity=".7"/><ellipse cx="25" cy="9" rx="6" ry="4" fill="#ff8fa3" opacity=".7"/><path d="M-7 7q7 8 14 0" fill="none" stroke="#3b2414" stroke-width="3" stroke-linecap="round"/></g>
+  </defs>
+  <g clip-path="url(#sceneClip)" stroke-linejoin="round">
+  <rect width="1000" height="470" fill="#FFF1C7"/>
+  <rect y="452" width="1000" height="18" fill="#F0E2BD"/>
+  <!-- window -->
+  <g stroke="#5b3a29" stroke-width="4">
+    <rect x="470" y="70" width="180" height="160" rx="14" fill="#fff"/>
+    <rect x="484" y="84" width="152" height="132" rx="6" fill="#2B8AE0"/>
+  </g>
+  <g fill="#fff"><circle cx="505" cy="110" r="4"/><circle cx="560" cy="98" r="3"/><circle cx="612" cy="120" r="4"/><circle cx="530" cy="150" r="3"/><circle cx="597" cy="165" r="4"/><circle cx="515" cy="186" r="3"/></g>
+  <path d="M486 214v-18c30-12 50 6 80-4s46 4 68 0v22z" fill="#EAF6FF"/>
+  <path d="M560 84v132M484 150h152" stroke="#5b3a29" stroke-width="4"/>
+  <circle cx="608" cy="108" r="13" fill="#FFD43B" stroke="#5b3a29" stroke-width="3"/>
+  <!-- floor -->
+  <rect y="470" width="1000" height="150" fill="#F7C978"/>
+  <g stroke="#E3AE5B" stroke-width="3"><path d="M0 520h1000M0 572h1000"/><path d="M180 470v50M520 470v50M860 470v50M90 520v52M400 520v52M720 520v52M260 572v48M610 572v48M930 572v48"/></g>
+  <ellipse cx="500" cy="560" rx="230" ry="38" fill="#94D82D" stroke="#68A90F" stroke-width="4"/>
+
+  <!-- bed -->
+  <g class="f" data-f="bed" id="f-bed" stroke="#5b3a29" stroke-width="4">
+    <rect x="40" y="250" width="42" height="220" rx="16" fill="#C98A4B"/>
+    <rect x="300" y="320" width="34" height="150" rx="14" fill="#C98A4B"/>
+    <rect x="86" y="400" width="12" height="70" rx="3" fill="#A8703A"/><rect x="286" y="400" width="12" height="70" rx="3" fill="#A8703A"/>
+    <rect x="80" y="370" width="222" height="36" rx="8" fill="#DDA061"/>
+    <rect x="80" y="334" width="222" height="40" rx="12" fill="#fff"/>
+    <ellipse cx="118" cy="330" rx="36" ry="16" fill="#fff"/>
+    <rect x="136" y="326" width="168" height="58" rx="14" fill="#2B8AE0"/>
+    <rect x="136" y="326" width="168" height="58" rx="14" fill="url(#starsP)" stroke="none"/>
+    <use href="#face" transform="translate(117 328) scale(.5)" stroke="none"/>
+    <rect x="34" y="240" width="320" height="236" fill="transparent" stroke="none"/>
+  </g>
+  <!-- lamp -->
+  <g class="f" data-f="lamp" id="f-lamp" stroke="#5b3a29" stroke-width="4">
+    <circle id="lampGlow" cx="375" cy="232" r="72" fill="#FFF59A" opacity="0" stroke="none"/>
+    <rect x="371" y="252" width="8" height="218" fill="#8A6A55"/>
+    <ellipse cx="375" cy="470" rx="24" ry="7" fill="#8A6A55"/>
+    <path d="M340 254h70l-14-54h-42z" fill="#22C997"/>
+    <use href="#face" transform="translate(375 228) scale(.55)" stroke="none"/>
+    <rect x="336" y="194" width="78" height="282" fill="transparent" stroke="none"/>
+  </g>
+  <!-- couch -->
+  <g class="f" data-f="couch" id="f-couch" stroke="#5b3a29" stroke-width="4">
+    <rect x="430" y="414" width="12" height="56" rx="3" fill="#8f2f2f"/><rect x="658" y="414" width="12" height="56" rx="3" fill="#8f2f2f"/>
+    <rect x="420" y="290" width="260" height="92" rx="28" fill="#F25555"/>
+    <rect x="412" y="362" width="276" height="56" rx="18" fill="#FF7272"/>
+    <rect x="396" y="330" width="44" height="92" rx="20" fill="#E04848"/><rect x="660" y="330" width="44" height="92" rx="20" fill="#E04848"/>
+    <use href="#face" transform="translate(550 330) scale(.9)" stroke="none"/>
+    <rect x="388" y="280" width="324" height="196" fill="transparent" stroke="none"/>
+  </g>
+  <!-- fridge body + inside -->
+  <g class="f" data-f="fridge" id="f-fridge" stroke="#5b3a29" stroke-width="4">
+    <rect x="820" y="140" width="140" height="330" rx="16" fill="#fff"/>
+    <rect x="834" y="154" width="112" height="302" rx="8" fill="#DFF4FF" stroke-width="3"/>
+    <g stroke="#9cc3df" stroke-width="5"><path d="M836 230h108M836 305h108M836 385h108"/></g>
+    <rect x="848" y="182" width="22" height="46" rx="4" fill="#fff" stroke-width="3"/><circle cx="915" cy="212" r="14" fill="#F25555" stroke-width="3"/><path d="M915 198q4-8 10-8" stroke="#3a8a3a" stroke-width="3" fill="none"/>
+    <ellipse cx="870" cy="372" rx="22" ry="10" fill="#FFD43B" stroke-width="3"/><rect x="900" y="352" width="34" height="32" rx="7" fill="#94D82D" stroke-width="3"/>
+  </g>
+  <!-- basket back -->
+  <g class="f" data-f="basket"><ellipse cx="745" cy="498" rx="62" ry="15" fill="#B9800F" stroke="#5b3a29" stroke-width="4"/></g>
+
+  <g id="glowG"></g>
+  <!-- Tickles -->
+  <g id="bear" style="transform:translate(470px,600px) scale(.85)">
+    <g id="bb">
+      <ellipse cx="0" cy="-3" rx="30" ry="6" fill="#0002"/>
+      <image href="art/tickles.webp" x="-34" y="-100" width="68.5" height="100"/>
+    </g>
+  </g>
+
+  <!-- basket front -->
+  <g class="f" data-f="basket" id="f-basket" stroke="#5b3a29" stroke-width="4">
+    <path d="M683 498h124l-12 80h-100z" fill="#FFD43B"/>
+    <path d="M683 498a62 15 0 0 0 124 0" fill="none" stroke="#D2A80B" stroke-width="8"/>
+    <path d="M683 498a62 15 0 0 0 124 0" fill="none"/>
+    <use href="#face" transform="translate(745 540) scale(.8)" stroke="none"/>
+    <rect x="676" y="470" width="138" height="114" fill="transparent" stroke="none"/>
+  </g>
+  <!-- fridge doors -->
+  <g class="f" data-f="fridge" id="door" stroke="#5b3a29" stroke-width="4">
+    <rect x="820" y="140" width="140" height="330" rx="16" fill="#fff"/>
+    <path d="M822 250h136"/>
+    <rect x="934" y="172" width="10" height="56" rx="5" fill="#B8C4D6" stroke-width="3"/><rect x="934" y="270" width="10" height="80" rx="5" fill="#B8C4D6" stroke-width="3"/>
+    <use href="#face" transform="translate(882 196) scale(.8)" stroke="none"/>
+    <circle cx="858" cy="300" r="9" fill="#F25555" stroke-width="3"/><circle cx="886" cy="316" r="8" fill="#2B8AE0" stroke-width="3"/><circle cx="866" cy="336" r="7" fill="#FFD43B" stroke-width="3"/>
+  </g>
+  <path id="doorOpen" d="M960 142l36 26v274l-36 26z" fill="#fff" stroke="#5b3a29" stroke-width="4" style="display:none"/>
+  <g id="giggle" opacity="0">
+    <rect x="-50" y="-28" width="100" height="42" rx="21" fill="#fff" stroke="#5b3a29" stroke-width="3"/>
+    <text x="0" y="2" text-anchor="middle" font-family="Grandstander,Comic Sans MS,sans-serif" font-weight="800" font-size="22" fill="#F25555">hee hee!</text>
+  </g>
+  </g>
+</svg>
+  </div>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:10;overflow:auto;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 16px;text-align:center}
+.ov .back{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px}
+.hero{height:clamp(120px,24vh,190px);width:auto}
+.hero.cheer{animation:hop .5s 3}
+.ov h1,.ov h2{margin:0;font:800 clamp(44px,9vw,84px)/1 var(--head);letter-spacing:-.01em}
+.ov h1 .ap{color:var(--coral)}
+.lead{margin:2px 0 14px;color:var(--sub);font-weight:700;font-size:clamp(17px,2.6vw,21px)}
+.minis{display:inline-flex;gap:6px;vertical-align:middle}
+.minis b{display:inline-grid;place-items:center;height:34px;padding:0 10px;border-radius:10px;font:800 18px/1 var(--head);color:#2A2346}
+.minis b:nth-child(1){background:#94D82D;box-shadow:0 3px 0 #68A90F}.minis b:nth-child(2){background:#FF9F43;box-shadow:0 3px 0 #D27618}.minis b:nth-child(3){background:#845EF7;box-shadow:0 3px 0 #5F3CD0;color:#fff}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;width:100%;max-width:620px}
+.mode{--c:#FF9F43;--cd:#D27618;--ct:#2A2346;background:var(--c);color:var(--ct);border-radius:26px;padding:18px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 8px 0 var(--cd),inset 0 -3px 0 rgba(0,0,0,.06),inset 0 3px 0 rgba(255,255,255,.35);transition:transform .12s}
+.mode:active{transform:translateY(6px);box-shadow:0 2px 0 var(--cd)}
+.mode svg{font-size:52px;margin-bottom:4px}
+.mode b{font:800 30px/1.05 var(--head)}
+.mode small{font-weight:700;font-size:16px;opacity:.85}
+.mode.put{--c:#2B8AE0;--cd:#1A64AC;--ct:#fff}
+.ov .pill{margin-top:14px;color:var(--sub)}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(42,35,70,.55);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:700px){.sheet{align-items:center;padding:24px}}
+.panel{background:var(--bg);width:min(640px,100%);max-height:100%;overflow:auto;border-radius:28px 28px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));-webkit-user-select:text;user-select:text;line-height:1.45}
+@media (min-width:700px){.panel{border-radius:28px;max-height:92vh}}
+.panel h2{font:800 32px/1.05 var(--head);margin:0 0 6px}
+.panel h3{font:800 21px/1.1 var(--head);margin:20px 0 6px}
+.panel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.panel li{background:var(--paper);border-radius:18px;padding:10px 14px}
+.panel .en{font-weight:700;color:#1A64AC}
+.panel .note{font-size:14px;color:var(--sub);margin:14px 0 0}
+.sfoot{margin-top:16px}
+.dstars{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;font-size:clamp(40px,9vw,64px);color:#FFB703;margin:4px 0 18px;min-height:1em}
+.dstars svg{animation:star .5s both;animation-delay:calc(var(--n)*120ms + .2s)}
+.row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.big2{font:800 22px var(--head);padding:14px 22px}
+@keyframes star{from{opacity:0;transform:scale(.2) rotate(-90deg)}}
+</style>
+<div class="ov" id="startOv">
+  <a class="round back btnlink" href="index.html?v=9" aria-label="Oyunlar"><svg class="i"><use href="#i-left"/></svg></a>
+  <img class="hero" src="art/tickles.webp" alt="">
+  <h1>Where is <span class="ap">Tickles</span>?</h1>
+  <p class="lead">What do we do at home? · <span class="minis"><b>in</b><b>on</b><b>under</b></span></p>
+  <div class="modes">
+    <button class="mode" data-mode="find"><svg class="i"><use href="#i-find"/></svg><b>Find Tickles</b><small>Tickles'ı bul</small></button>
+    <button class="mode put" data-mode="put"><svg class="i"><use href="#i-hand"/></svg><b>Put Tickles</b><small>Tickles'ı yerleştir</small></button>
+  </div>
+  <button class="pill" id="guideBtn"><svg class="i"><use href="#i-info"/></svg>Ebeveyn rehberi</button>
+</div>
+
+<div class="sheet" id="guideOv" hidden role="dialog" aria-modal="true">
+  <div class="panel">
+    <h2>Ebeveyn rehberi</h2>
+    <h3>Nasıl oynanır?</h3>
+    <ul>
+      <li><b>Find Tickles:</b> Ses <span class="en">"Where is Tickles?"</span> diye sorar. Tickles'ın saklandığı eşya arada kıpırdayıp kıkırdar. Çocuk o eşyaya dokununca <span class="en">"Tickles is under the bed!"</span> cümlesini duyar.</li>
+      <li><b>Put Tickles:</b> Ses <span class="en">"Put Tickles on the couch!"</span> der. Çocuk ayıcığı parmağıyla sürükleyip bırakır. İki denemeden sonra doğru yer parlamaya başlar.</li>
+      <li>Her oyun 5 tur, yaklaşık 5 dakika sürer. Başarıda neşeli bir ses ve konfeti var. Yanlışta ceza yok: ses Tickles'ın nerede olduğunu söyler ve tekrar dener.</li>
+    </ul>
+    <h3>Oyundan sonra evde</h3>
+    <ul>
+      <li>Çocuğunuzun kendi oyuncak ayısını saklayın ve sorun: <span class="en">"Where is Teddy?"</span></li>
+      <li>Bulunca birlikte söyleyin: <span class="en">"Teddy is under the table!"</span></li>
+      <li>Roller değişsin, o saklasın siz bulun: <span class="en">"Is it in the box? Is it on the chair?"</span></li>
+      <li>Oyuncak toplarken: <span class="en">"Put the toys in the basket!"</span> Bu, bültendeki "evde yardım etmek" değeriyle de örtüşür.</li>
+    </ul>
+    <h3>İpuçları</h3>
+    <ul>
+      <li>Ses düğmesi son cümleyi tekrar ettirir. Çocuğunuzu cümleyi yüksek sesle tekrarlamaya teşvik edin.</li>
+      <li>Ses gelmiyorsa cihazın sessiz modunu ve ses düzeyini kontrol edin.</li>
+    </ul>
+    <p class="note">Bu bir prototiptir. Konuşmalar cihazın yerleşik İngilizce sesiyle üretilir, cihaza göre farklı duyulabilir.</p>
+    <div class="sfoot"><button class="play" id="guideClose">Tamam</button></div>
+  </div>
+</div>
+
+<div class="ov" id="endOv" hidden>
+  <img class="hero" id="endBear" src="art/tickles.webp" alt="">
+  <h2>Great job!</h2>
+  <p class="lead">Tickles'a yardım ettin. Bye-bye, see you tomorrow!</p>
+  <div class="dstars" id="endStars"></div>
+  <div class="row">
+    <button class="play" id="againBtn"><svg class="i"><use href="#i-play"/></svg>Again</button>
+    <button class="pill big2" id="menuBtn"><svg class="i"><use href="#i-home"/></svg>Menu</button>
+  </div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const svg=$('scene'),bear=$('bear'),bb=$('bb');
+const SPOTS={
+  onBed:{x:215,y:330,s:.8,f:'bed',p:'on',t:'the bed'},
+  underBed:{x:190,y:469,s:.55,f:'bed',p:'under',t:'the bed'},
+  onCouch:{x:545,y:366,s:.75,f:'couch',p:'on',t:'the couch'},
+  underCouch:{x:550,y:470,s:.48,f:'couch',p:'under',t:'the couch'},
+  inBasket:{x:745,y:526,s:.7,f:'basket',p:'in',t:'the basket'},
+  inFridge:{x:890,y:303,s:.6,f:'fridge',p:'in',t:'the fridge'}
+};
+const HOME={x:470,y:600,s:.85};
+const NAMES={bed:'the bed',couch:'the couch',fridge:'the fridge',basket:'the basket',lamp:'the lamp'};
+const ROUNDS=5;
+const STAR='<svg class="i"><use href="#i-star"/></svg>';
+let mode=null,lastMode='find',queue=[],round=0,stars=0,locked=false,lastSay='',hintT=null,fails=0,voice=null,cur=HOME;
+
+/* ---------- sounds (the same tones as Minik Harfler) ---------- */
+let ac=null;
+function audio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}return ac;}
+function tone(f,at,dur,type,vol){const c=audio();if(!c)return;try{const t0=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+dur+.05);}catch(e){}}
+const sfx={
+  pop(){tone(720,0,.09,'triangle',.1);tone(1080,.04,.08,'sine',.05);},
+  good(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.085,.22,'triangle',.12));},
+  bad(){tone(300,0,.16,'sine',.13);tone(220,.13,.24,'sine',.11);},
+  win(){[523,659,784,659,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.3,'triangle',.11));}
+};
+
+/* ---------- confetti (Minik Harfler colours) ---------- */
+const fx=$('fx'),cx=fx.getContext('2d'),COLS=['#F25555','#FF9F43','#FFD43B','#94D82D','#22C997','#2B8AE0','#845EF7','#E8508A'];
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let parts=[],raf=0;
+function burst(x,y,n,rain){
+  if(still.matches)return;
+  const d=devicePixelRatio||1;fx.width=innerWidth*d;fx.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2,sp=4+Math.random()*9;
+    parts.push(rain?{x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.5,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:5+Math.random()*6,col:COLS[i%8],ball:i%4===0,rot:Math.random()*6,life:-40,max:200}
+                :{x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-6,r:5+Math.random()*6,col:COLS[i%8],ball:i%4===0,rot:Math.random()*6,life:0,max:90});
+  }
+  if(!raf)raf=requestAnimationFrame(step);
+}
+function step(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life<p.max&&p.y<innerHeight+40);
+  for(const p of parts){
+    p.life++;p.vy+=p.max>100?.12:.38;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=.15;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.globalAlpha=Math.min(1,(p.max-p.life)/25);cx.fillStyle=p.col;
+    if(p.ball){cx.beginPath();cx.arc(0,0,p.r,0,7);cx.fill();}else cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);
+    cx.restore();
+  }
+  raf=parts.length?requestAnimationFrame(step):0;
+  if(!raf)cx.clearRect(0,0,innerWidth,innerHeight);
+}
+function burstAtBear(){const r=bb.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,80);}
+
+/* ---------- speech ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Samantha|Ava|Allison|Google US|Aria|Jenny/i.test(x.name))||v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}catch(e){}}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+const hl=s=>s.replace(/\b(in|on|under)\b/g,'<span class="hit">$1</span>');
+function show(fi,wd){$('fi').textContent=fi;$('wd').innerHTML=hl(wd);}
+function say(text,cb,delay=0){
+  lastSay=text;let done=false;const fin=()=>{if(done)return;done=true;cb&&cb();};
+  const fb=setTimeout(fin,delay+1200+text.length*75);
+  setTimeout(()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';if(voice)u.voice=voice;u.rate=.85;u.pitch=1.1;u.onend=()=>{clearTimeout(fb);setTimeout(fin,250);};speechSynthesis.speak(u);}catch(e){}},delay);
+}
+
+/* ---------- scene helpers ---------- */
+function place(p,anim=true){cur=p;bear.classList.toggle('drag',!anim);bear.style.transform=`translate(${p.x}px,${p.y}px) scale(${p.s})`;}
+function layerBear(top){if(top)svg.querySelector('g[clip-path]').appendChild(bear);else $('f-basket').before(bear);}
+function fridge(open){$('door').style.display=open?'none':'';$('doorOpen').style.display=open?'':'none';}
+function restart(el,cls){el.classList.remove(cls);void el.getBoundingClientRect();el.classList.add(cls);}
+function wiggle(f){svg.querySelectorAll(`[data-f="${f}"]`).forEach(e=>restart(e,'wig'));}
+function giggle(f){const el=$('f-'+f);if(!el)return;const r=el.getBBox(),g=$('giggle');g.setAttribute('transform',`translate(${r.x+r.width/2},${r.y-8})`);g.setAttribute('opacity',1);setTimeout(()=>g.setAttribute('opacity',0),1400);}
+function renderDots(){$('dots').innerHTML=Array.from({length:ROUNDS},(_,k)=>`<i class="${k<round||k===round&&locked?'ok':k===round?'now':''}"></i>`).join('');}
+function addStar(){stars++;$('st').textContent=stars;restart($('starsBox'),'bump');renderDots();}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function clearHint(){clearInterval(hintT);hintT=null;$('glowG').innerHTML='';}
+function celebrate(s){
+  locked=true;clearHint();addStar();
+  sfx.good();burstAtBear();restart($('ask'),'yay');
+  bb.className='';void bb.getBoundingClientRect();bb.className=mode==='find'?'pop':'happy';
+  const lead=mode==='find'?'Here he is!':'Yes!';
+  show(lead,`Tickles is ${s.p} ${s.t}!`);
+  say(`${lead} Tickles is ${s.p} ${s.t}!`,()=>setTimeout(next,700),500);
+}
+
+/* ---------- flow ---------- */
+function startGame(m){
+  audio();sfx.pop();mode=lastMode=m;round=0;stars=0;$('st').textContent=0;
+  queue=shuffle(Object.keys(SPOTS)).slice(0,ROUNDS);
+  $('startOv').hidden=true;$('endOv').hidden=true;
+  startRound();
+}
+function startRound(){
+  clearHint();locked=false;fails=0;renderDots();
+  const s=SPOTS[queue[round]];bb.className='';
+  if(mode==='find'){
+    fridge(false);layerBear(false);bear.style.opacity=0;bear.style.pointerEvents='none';place(s,false);
+    show('Find Tickles','Where is Tickles?');say('Where is Tickles?');
+    hintT=setInterval(()=>{if(!locked){wiggle(s.f);giggle(s.f);}},4500);
+  }else{
+    fridge(true);layerBear(false);bear.style.opacity=1;bear.style.pointerEvents='';place(HOME,true);
+    show('Put Tickles',`${s.p} ${s.t}`);say(`Put Tickles ${s.p} ${s.t}!`);
+    hintT=setInterval(()=>{if(!locked)say(lastSay);},9000);
+  }
+}
+function next(){round++;if(round>=ROUNDS)return end();startRound();}
+function end(){
+  clearHint();mode=null;
+  $('endStars').innerHTML=Array.from({length:stars},(_,i)=>STAR.replace('<svg',`<svg style="--n:${i}"`)).join('');
+  $('endOv').hidden=false;restart($('endBear'),'cheer');
+  sfx.win();setTimeout(()=>burst(innerWidth/2,innerHeight/3,120),150);
+  say('Great job! You helped Tickles. Bye-bye! See you tomorrow!',null,900);
+}
+
+/* ---------- taps ---------- */
+svg.addEventListener('click',e=>{
+  const g=e.target.closest('[data-f]');if(!g||dragging||mode==='put'&&e.target.closest('#bear'))return;
+  const f=g.dataset.f;
+  if(f==='lamp'){const l=$('lampGlow');l.setAttribute('opacity',l.getAttribute('opacity')==='0'?'.8':'0');}
+  if(mode==='find'&&!locked){
+    const s=SPOTS[queue[round]];
+    if(f===s.f){if(f==='fridge')fridge(true);bear.style.opacity=1;celebrate(s);}
+    else{wiggle(f);sfx.bad();show('Not here!','Where is Tickles?');say(`That's ${NAMES[f]}. Not here! Where is Tickles?`,null,350);}
+  }else if(!locked&&mode){wiggle(f);sfx.pop();const n=NAMES[f].replace('the ','');show('',n);say(n+'!');}
+});
+
+/* ---------- drag (window listeners so moving the bear in the DOM never breaks it) ---------- */
+let dragging=false,off={x:0,y:0},moved=false,pid=null;
+function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+const ZONES=[['inFridge',800,120,1000,485],['inBasket',665,455,825,610],['onBed',30,220,345,392],['underBed',60,392,330,505],['onCouch',385,250,715,398],['underCouch',415,398,690,505]];
+function zoneAt(x,y){for(const [k,x0,y0,x1,y1] of ZONES)if(x>=x0&&x<=x1&&y>=y0&&y<=y1)return SPOTS[k];return null;}
+bear.addEventListener('pointerdown',e=>{
+  if(mode!=='put'||locked||dragging)return;
+  e.preventDefault();e.stopPropagation();
+  layerBear(true);dragging=true;moved=false;pid=e.pointerId;
+  const p=pt(e);off={x:p.x-cur.x,y:p.y-cur.y};
+  bb.className='lift';sfx.pop();
+  try{speechSynthesis.cancel();}catch(_){}
+});
+addEventListener('pointermove',e=>{
+  if(!dragging||e.pointerId!==pid)return;
+  e.preventDefault();moved=true;const p=pt(e);
+  place({x:Math.max(20,Math.min(980,p.x-off.x)),y:Math.max(90,Math.min(615,p.y-off.y)),s:.8},false);
+},{passive:false});
+function drop(e){
+  if(!dragging||(e&&e.pointerId!==pid))return;
+  dragging=false;pid=null;layerBear(false);bb.className='';
+  if(!moved){place(cur,true);return;}
+  const target=SPOTS[queue[round]],best=zoneAt(cur.x,cur.y-32);
+  if(!best){place(HOME,true);show('Put Tickles',`${target.p} ${target.t}`);say(`Put Tickles ${target.p} ${target.t}!`);return;}
+  place(best,true);
+  if(best===target){celebrate(target);return;}
+  fails++;locked=true;sfx.bad();
+  show('Oops! Tickles is',`${best.p} ${best.t}`);
+  say(`Tickles is ${best.p} ${best.t}. Let's try again!`,()=>{
+    place(HOME,true);locked=false;if(fails>=2)showGlow(target);
+    show('Try again! Put Tickles',`${target.p} ${target.t}`);say(`Put Tickles ${target.p} ${target.t}!`);
+  },350);
+}
+function showGlow(s){$('glowG').innerHTML=`<ellipse id="glow" cx="${s.x}" cy="${s.y-45*s.s}" rx="${70*s.s+10}" ry="${60*s.s+8}" fill="#FFD43B" opacity=".8"/>`;}
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+
+/* ---------- buttons ---------- */
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>startGame(b.dataset.mode)));
+$('sayBtn').addEventListener('click',()=>{audio();if(lastSay)say(lastSay);});
+$('homeBtn').addEventListener('click',()=>{sfx.pop();clearHint();mode=null;try{speechSynthesis.cancel();}catch(_){}$('endOv').hidden=true;$('startOv').hidden=false;});
+$('guideBtn').addEventListener('click',()=>{sfx.pop();$('guideOv').hidden=false;});
+$('guideClose').addEventListener('click',()=>{$('guideOv').hidden=true;});
+$('guideOv').addEventListener('click',e=>{if(e.target===e.currentTarget)$('guideOv').hidden=true;});
+$('againBtn').addEventListener('click',()=>startGame(lastMode));
+$('menuBtn').addEventListener('click',()=>{sfx.pop();$('endOv').hidden=true;$('startOv').hidden=false;});
+
+renderDots();fridge(false);
+}
+</script>
+</body>
+</html>
